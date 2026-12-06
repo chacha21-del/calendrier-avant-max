@@ -1,0 +1,1138 @@
+
+:root {
+  --wine: #641f30;
+  --wine-dark: #35131e;
+  --cream: #f7f1e9;
+  --gold: #c9a66b;
+  --ink: #30242a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 20%, #fffaf3 0%, transparent 55%),
+    var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.welcome,
+.calendar-section {
+  min-height: 100vh;
+  padding: 70px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eyebrow,
+.welcome-bottom,
+.gift-hint,
+.progress-label,
+.modal-small,
+.modal-day {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  font-weight: 500;
+  margin: 24px 0 18px;
+}
+
+h1 span {
+  color: var(--wine);
+  font-style: italic;
+}
+
+.intro,
+.calendar-top p {
+  color: #81747a;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.gift-button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  margin: 45px 0 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.gift {
+  position: relative;
+  display: block;
+  width: 190px;
+  height: 175px;
+  filter: drop-shadow(0 22px 18px #3b172322);
+  transition: transform .5s ease;
+}
+
+.gift-button:hover .gift {
+  transform: translateY(-10px) rotate(-2deg);
+}
+
+.gift-box {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 170px;
+  height: 125px;
+  background: linear-gradient(110deg, #77283b, #4b1728);
+  border-radius: 4px 4px 10px 10px;
+}
+
+.gift-lid {
+  position: absolute;
+  z-index: 3;
+  top: 28px;
+  left: 0;
+  width: 190px;
+  height: 34px;
+  background: linear-gradient(100deg, #8b3547, #5b1d30);
+  border-radius: 5px;
+  transform-origin: left center;
+  transition: transform .8s ease;
+}
+
+.gift-ribbon.vertical {
+  position: absolute;
+  z-index: 2;
+  left: 82px;
+  bottom: 0;
+  width: 26px;
+  height: 125px;
+  background: #d6b477;
+}
+
+.gift-ribbon.horizontal {
+  position: absolute;
+  z-index: 4;
+  top: 29px;
+  left: 0;
+  width: 190px;
+  height: 12px;
+  background: #d6b477;
+}
+
+.gift-bow {
+  position: absolute;
+  z-index: 5;
+  top: -12px;
+  left: 66px;
+  color: #e5c58d;
+  font-family: serif;
+  font-size: 74px;
+  line-height: 1;
+  transform: rotate(90deg);
+}
+
+.gift-button.opening .gift-lid {
+  transform: translate(-45px, -90px) rotate(-25deg);
+}
+
+.gift-button.opening .gift {
+  transform: scale(1.12);
+  opacity: 0;
+  transition: all .8s ease .4s;
+}
+
+.gift-hint {
+  color: var(--wine);
+  font-size: 9px;
+}
+
+.welcome-bottom {
+  position: absolute;
+  bottom: 28px;
+  color: #aa9b91;
+  font-size: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.calendar-section {
+  justify-content: flex-start;
+  padding-top: 75px;
+}
+
+.calendar-top h1 {
+  font-size: clamp(38px, 6vw, 60px);
+}
+
+.progress-area {
+  width: min(100%, 560px);
+  margin: 35px 0 30px;
+  text-align: left;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #8d7b76;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  height: 4px;
+  background: #e7ddd2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0;
+  background: var(--wine);
+  transition: width .4s ease;
+}
+
+.calendar-grid {
+  width: min(100%, 760px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.door {
+  min-height: 110px;
+  border: 1px solid #e8d9c9;
+  border-radius: 8px;
+  background: #fffaf4;
+  color: var(--wine);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+
+.door:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #4c263014;
+}
+
+.door-number {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+}
+
+.door-label {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.door.unlocked {
+  background: var(--wine);
+  color: #fff5e8;
+  border-color: var(--wine);
+}
+
+.door.unlocked::after {
+  content: "✦";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: var(--gold);
+}
+
+.door:disabled {
+  cursor: not-allowed;
+  color: #b7aaa0;
+  background: #eee8e0;
+  border-color: #e5ddd3;
+}
+
+.calendar-note {
+  margin-top: 30px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #9a8580;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #24121de8;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+}
+
+.modal-card {
+  position: relative;
+  width: min(100%, 480px);
+  background: var(--cream);
+  padding: 35px;
+  border-radius: 10px;
+  text-align: center;
+  animation: appear .35s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  font-size: 30px;
+  color: var(--wine);
+  cursor: pointer;
+}
+
+.modal-day {
+  margin: 8px 0 20px;
+}
+
+.modal-image-wrap {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e7ddd2;
+}
+
+.modal-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-content {
+  padding: 25px 5px 5px;
+}
+
+.modal-small {
+  font-size: 8px;
+  color: #a68b61;
+}
+
+.quote {
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  line-height: 1.5;
+  color: var(--wine-dark);
+}
+
+.modal-star {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+@media (max-width: 520px) {
+  .welcome, .calendar-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .calendar-grid {
+    gap: 8px;
+  }
+
+  .door {
+    min-height: 88px;
+  }
+
+  .door-number {
+    font-size: 28px;
+  }
+
+  .door-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .modal-card {
+    padding: 28px 20px;
+  }
+
+  .modal-image-wrap {
+    height: 190px;
+  }
+}
+
+/* CIEL DE NOËL */
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, #263b67 0%, #111c38 55%, #080f21 100%);
+  color: #fffaf3;
+}
+
+.welcome h1 {
+  color: #fffaf3;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome h1 span {
+  color: #e4c28a;
+}
+
+.welcome .intro {
+  color: #d3d8e6;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome .eyebrow {
+  position: relative;
+  z-index: 2;
+}
+
+/* TRAÎNEAU DU PÈRE NOËL */
+
+.sleigh-button {
+  position: relative;
+  width: min(90vw, 560px);
+  height: 300px;
+  margin: 20px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.sleigh-image {
+  width: min(100%, 340px);
+  height: 240px;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 15px 25px #0008);
+  animation: sleighFlight 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes sleighFlight {
+  0% {
+    transform: translate(-45px, 12px) rotate(-3deg);
+  }
+  100% {
+    transform: translate(45px, -15px) rotate(3deg);
+  }
+}
+
+.sleigh-hint {
+  display: block;
+  margin-top: 12px;
+  color: #e5c58d;
+  font-size: 10px;
+  letter-spacing: 3px;
+  animation: hintGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes hintGlow {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+.welcome-bottom {
+  color: #c6c8d3;
+  z-index: 2;
+}
+
+/* NEIGE QUI TOMBE */
+
+#snowLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+
+#snowLayer.active {
+  display: block;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  user-select: none;
+  animation: snowFall linear forwards;
+  text-shadow: 0 0 8px #fff;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: .9;
+  }
+  100% {
+    transform: translateY(110vh) translateX(70px) rotate(300deg);
+    opacity: .2;
+  }
+}
+
+/* TRANSITION VERS LE CALENDRIER */
+
+.welcome.leaving {
+  animation: welcomeFade .8s ease forwards;
+}
+
+@keyframes welcomeFade {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.calendar-section {
+  animation: calendarAppear 1s ease both;
+}
+
+@keyframes calendarAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .sleigh-button {
+    height: 250px;
+  }
+
+  .sleigh-image {
+    height: 200px;
+  }
+}
+/* ÉCRAN D'ACCUEIL */
+.welcome {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #263b55 0%, #111d30 55%, #080f1c 100%);
+  color: #fffaf0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.welcome .eyebrow {
+  color: #d9bd83;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 6vw, 65px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.welcome h1 span {
+  color: #e4c58c;
+}
+
+.welcome .intro {
+  color: #d5d9e0;
+  line-height: 1.8;
+  margin: 20px 0 25px;
+}
+
+/* BOULE À NEIGE */
+.snow-globe-button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding: 15px;
+  animation: globeFloat 4s ease-in-out infinite;
+}
+
+.snow-globe {
+  width: min(65vw, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.65);
+  background:
+    radial-gradient(circle at 30% 20%,
+      rgba(255,255,255,0.75),
+      rgba(255,255,255,0.12) 18%,
+      transparent 42%),
+    radial-gradient(circle at 50% 70%,
+      #a7c7df 0%,
+      #52718d 48%,
+      #203a55 100%);
+  box-shadow:
+    inset -18px -20px 35px rgba(0,0,0,0.4),
+    inset 10px 10px 30px rgba(255,255,255,0.3),
+    0 25px 70px rgba(0,0,0,0.45),
+    0 0 55px rgba(190,220,255,0.15);
+  transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.globe-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #253f5a, #9bb9cc 80%);
+}
+
+.globe-scene::before {
+  content: "";
+  position: absolute;
+  width: 140%;
+  height: 45%;
+  left: -20%;
+  bottom: -8%;
+  border-radius: 50%;
+  background: #f5f7f5;
+  box-shadow: 0 -12px 25px rgba(255,255,255,0.3);
+}
+
+.mini-tree,
+.mini-house {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+}
+
+.tree-one {
+  font-size: 75px;
+  bottom: 42px;
+  left: 18%;
+}
+
+.tree-two {
+  font-size: 55px;
+  bottom: 35px;
+  right: 15%;
+}
+
+.mini-house {
+  font-size: 65px;
+  bottom: 42px;
+  left: 40%;
+}
+
+.globe-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image:
+    radial-gradient(white 1px, transparent 2px),
+    radial-gradient(white 2px, transparent 3px),
+    radial-gradient(rgba(255,255,255,.8) 1px, transparent 2px);
+  background-size: 45px 55px, 75px 85px, 30px 40px;
+  animation: snowInside 7s linear infinite;
+}
+
+.globe-shine {
+  position: absolute;
+  z-index: 4;
+  top: 8%;
+  left: 13%;
+  width: 25%;
+  height: 50%;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.3),
+    rgba(255,255,255,0.02)
+  );
+  transform: rotate(25deg);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.globe-hint {
+  color: #e7d4ae;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* ANIMATIONS */
+@keyframes globeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes snowInside {
+  from { background-position: 0 -100px, 20px -150px, 10px -80px; }
+  to { background-position: 0 300px, 20px 350px, 10px 280px; }
+}
+
+/* ZOOM AU CLIC */
+.welcome.exploding .snow-globe {
+  transform: scale(15);
+  opacity: 0;
+}
+
+.welcome.exploding .eyebrow,
+.welcome.exploding h1,
+.welcome.exploding .intro,
+.welcome.exploding .globe-hint,
+.welcome.exploding .welcome-bottom {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.welcome.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome.hidden {
+  display: none;
+}
+
+/* NEIGE SUR TOUTE LA PAGE */
+#snowLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+
+#snowLayer.active {
+  display: block;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  text-shadow: 0 0 8px white;
+  animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+  to {
+    transform: translate3d(35px, 110vh, 0) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-globe-button {
+    animation: none;
+  }
+}
+.modal-image-wrap img,
+.modal-image-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#modalMedia {
+  width: 100%;
+  height: 100%;
+}
+
+/* Agrandissement des photos et vidéos */
+.modal-image-wrap img,
+.modal-image-wrap video {
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+/* Fenêtre plein écran */
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 30px;
+  cursor: zoom-out;
+}
+
+.zoom-overlay img,
+.zoom-overlay video {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: default;
+}
+
+.zoom-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  color: white;
+  font-size: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.zoom-overlay.hidden {
+  display: none;
+}
+.modal-image-wrap {
+  position: relative;
+  cursor: zoom-in;
+}
+
+.modal-image-wrap::after {
+  content: "⤢  Cliquer pour agrandir";
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 8px 13px;
+  background: rgba(25, 20, 18, 0.75);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  border-radius: 20px;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.modal-image-wrap:hover::after {
+  background: rgba(25, 20, 18, 0.95);
+}
+
+/* =====================================
+   RESPONSIVE - TOUS LES ÉCRANS
+===================================== */
+
+/* Empêche les débordements */
+html {
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* Accueil */
+.welcome {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding:
+    max(35px, env(safe-area-inset-top))
+    20px
+    max(35px, env(safe-area-inset-bottom));
+}
+
+.welcome h1 {
+  font-size: clamp(32px, 6vw, 65px);
+  overflow-wrap: break-word;
+}
+
+.welcome .intro {
+  max-width: 560px;
+  font-size: clamp(13px, 2vw, 16px);
+}
+
+/* Boule à neige */
+.snow-globe-button {
+  width: min(78vw, 360px);
+  max-width: 100%;
+}
+
+.snow-globe {
+  max-width: 100%;
+}
+
+/* Calendrier */
+.calendar-section {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  padding: 55px 20px;
+}
+
+.calendar-top {
+  width: 100%;
+  max-width: 760px;
+}
+
+.calendar-top h1 {
+  font-size: clamp(32px, 5vw, 60px);
+}
+
+.calendar-grid {
+  width: min(100%, 900px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 16px);
+}
+
+.door {
+  min-width: 0;
+  min-height: clamp(75px, 11vw, 120px);
+  padding: 8px 4px;
+}
+
+.door-number {
+  font-size: clamp(24px, 4vw, 38px);
+}
+
+.door-label {
+  font-size: clamp(6px, 1vw, 9px);
+  letter-spacing: 1px;
+}
+
+/* Fenêtre des surprises */
+.modal {
+  padding:
+    max(12px, env(safe-area-inset-top))
+    12px
+    max(12px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-card {
+  width: min(100%, 520px);
+  max-height: 95vh;
+  max-height: 95svh;
+  overflow-y: auto;
+  padding: clamp(22px, 4vw, 35px);
+}
+
+.modal-image-wrap {
+  width: 100%;
+  height: clamp(180px, 38vw, 330px);
+  overflow: hidden;
+}
+
+.modal-image-wrap img,
+.modal-image-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#modalMedia {
+  width: 100%;
+  height: 100%;
+}
+
+.quote {
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.5;
+}
+
+/* Agrandissement des photos et vidéos */
+.zoom-overlay {
+  padding:
+    max(15px, env(safe-area-inset-top))
+    12px
+    max(15px, env(safe-area-inset-bottom));
+}
+
+.zoom-overlay img,
+.zoom-overlay video {
+  max-width: 100%;
+  max-height: 85svh;
+  object-fit: contain;
+}
+
+/* =====================================
+   TABLETTES
+===================================== */
+
+@media (min-width: 600px) {
+  .calendar-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .door {
+    min-height: 110px;
+  }
+
+  .modal-card {
+    padding: 35px;
+  }
+}
+
+/* =====================================
+   TÉLÉPHONES
+===================================== */
+
+@media (max-width: 599px) {
+  .welcome,
+  .calendar-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .welcome {
+    justify-content: center;
+  }
+
+  .welcome .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .welcome-bottom {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .calendar-section {
+    padding-top: 40px;
+    padding-bottom: 35px;
+  }
+
+  .calendar-grid {
+    gap: 9px;
+  }
+
+  .door {
+    min-height: 82px;
+    border-radius: 7px;
+  }
+
+  .door-number {
+    font-size: clamp(23px, 7vw, 32px);
+  }
+
+  .door-label {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .progress-area {
+    margin: 25px 0;
+  }
+
+  .progress-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .modal {
+    place-items: center;
+  }
+
+  .modal-card {
+    width: 100%;
+    padding: 28px 18px;
+  }
+
+  .modal-image-wrap {
+    height: clamp(180px, 55vw, 280px);
+  }
+
+  .modal-content {
+    padding-top: 18px;
+  }
+
+  .zoom-close {
+    top: max(12px, env(safe-area-inset-top));
+    right: 18px;
+    font-size: 36px;
+  }
+}
+
+/* Petits téléphones */
+@media (max-width: 360px) {
+  .calendar-grid {
+    gap: 6px;
+  }
+
+  .door {
+    min-height: 72px;
+  }
+
+  .door-label {
+    font-size: 6px;
+    letter-spacing: 0;
+  }
+
+  .modal-card {
+    padding: 24px 14px;
+  }
+}
+
+/* Écrans larges */
+@media (min-width: 1100px) {
+  .calendar-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .door {
+    min-height: 115px;
+  }
+}
+
+/* Évite les animations gênantes si nécessaire */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

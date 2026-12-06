@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le calendrier de Max</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="snowLayer"></div>
+
+  <main>
+
+<section class="welcome" id="welcome">
+  <div class="eyebrow">UNE PETITE SURPRISE POUR TOI</div>
+
+  <h1>
+    La magie de Noël<br>
+    <span>arrive pour Max</span>
+  </h1>
+
+  <p class="intro">
+    Une petite aventure t'attend...<br>
+    Prêt à découvrir tes surprises ?
+  </p>
+
+  <button class="snow-globe-button" id="openGift" aria-label="Ouvrir la boule à neige">
+    <div class="snow-globe">
+      <div class="globe-scene">
+        <div class="mini-tree tree-one">🎄</div>
+        <div class="mini-tree tree-two">🎄</div>
+        <div class="mini-house">🏠</div>
+        <div class="globe-snow"></div>
+        <div class="globe-shine"></div>
+      </div>
+    </div>
+    <span class="globe-hint">✦ CLIQUE SUR LA BOULE ✦</span>
+  </button>
+
+  <div class="welcome-bottom">UNE AVENTURE MAGIQUE · DÉCEMBRE</div>
+</section>
+
+
+    <section class="calendar-section hidden" id="calendar">
+      <div class="calendar-top">
+        <div class="eyebrow">TON ÉDITION PERSONNELLE</div>
+        <h1>Le calendrier de <span>Max.</span></h1>
+        <p>Chaque jour réserve une petite surprise.<br>À toi de découvrir ce qui se cache derrière chaque porte.</p>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-label">
+          <span>TON AVENTURE</span>
+          <span id="progressText">0 / 24 jours découverts</span>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <p class="calendar-note">Les surprises se dévoilent jour après jour ✨</p>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="surpriseModal">
+    <div class="modal-card">
+      <button class="close-button" id="closeModal" aria-label="Fermer">×</button>
+      <div class="modal-day" id="modalDay">JOUR 01</div>
+<div class="modal-image-wrap">
+  <div id="modalMedia"></div>
+</div>
+      <div class="modal-content">
+        <div class="modal-small">TA SURPRISE DU JOUR</div>
+        <p class="quote" id="modalQuote"></p>
+        <div class="modal-star">✦</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
